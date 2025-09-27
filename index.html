@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tết Trung Thu — Mini GitHub Page</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(ellipse at 20% 10%, #1b2a47 0%, transparent 30%), linear-gradient(#071232,#0e1b3a 60%);
+      color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:32px
+    }
+
+    /* Scene */
+    .scene{width:100%;max-width:1100px;height:640px;position:relative;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,0.6);overflow:hidden;background:linear-gradient(#08102a 0%, #071a34 60%)}
+
+    /* Stars */
+    .star{position:absolute;width:3px;height:3px;border-radius:50%;background: #f8f1c9;opacity:0.9;box-shadow:0 0 6px #ffd;animation:twinkle 4s infinite}
+    @keyframes twinkle{0%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}100%{opacity:.1;transform:scale(.6)}}
+
+    /* Moon */
+    .moon{position:absolute;right:14%;top:8%;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff9d6, #ffd98c 40%, #f0c869 60%);box-shadow:0 0 40px rgba(255,220,120,0.18), inset -10px -6px 20px rgba(0,0,0,0.08)}
+    .moon::after{content:'';position:absolute;left:20px;top:20px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.02)}
+
+    /* Ground silhouette */
+    .ground{position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,#061128, #0b1b36);clip-path:ellipse(60% 60% at 50% 30%)}
+
+    /* Lanterns */
+    .lanterns{position:absolute;left:6%;bottom:160px;display:flex;gap:28px;align-items:flex-end}
+    .lantern{width:84px;height:120px;background:linear-gradient(#ff7a3d,#ffb86b);border-radius:18px 18px 12px 12px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.25);cursor:pointer;transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
+    .lantern:nth-child(2){animation-duration:4.4s}
+    .lantern:nth-child(3){animation-duration:5.6s}
+    @keyframes sway{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}
+    .lantern .rim{position:absolute;left:6px;right:6px;top:6px;height:12px;border-radius:8px;background:rgba(0,0,0,0.06)}
+    .lantern .glow{position:absolute;left:50%;top:38%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,#fff3bf 0%, #ffd47a 30%, rgba(255,140,0,0.06) 60%);opacity:0;transition:opacity .3s}
+    .lantern.on .glow{opacity:1}
+    .lantern .string{position:absolute;left:50%;top:-44px;width:2px;height:44px;background:linear-gradient(#c7c7c7,#fff);transform:translateX(-50%)}
+    .lantern .rope{position:absolute;left:50%;top:-64px;width:1px;height:24px;background:#2b2b2b;transform:translateX(-50%)}
+
+    /* Mooncakes */
+    .mooncakes{position:absolute;right:6%;bottom:120px;display:flex;gap:18px;align-items:center}
+    .mooncake{width:86px;height:86px;border-radius:12px;background:linear-gradient(#c57f3a,#f3c07a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#5b2f0b;box-shadow:0 6px 18px rgba(0,0,0,0.3);cursor:pointer}
+    .mooncake:hover{transform:translateY(-6px);transition:transform .18s}
+
+    /* Floating petals */
+    .petal{position:absolute;left:50%;top:-20px;width:12px;height:20px;background:linear-gradient(#ffdede,#ffb6b6);border-radius:8px;opacity:.9;animation:fall linear infinite}
+    @keyframes fall{0%{transform:translateY(-40px) rotate(0) translateX(0)}100%{transform:translateY(760px) rotate(360deg) translateX(-120px)}}
+
+    /* Header */
+    .title{position:absolute;left:6%;top:8%;font-size:32px;font-weight:700;letter-spacing:0.6px}
+    .subtitle{position:absolute;left:6%;top:56px;font-size:14px;opacity:.85}
+
+    /* Controls */
+    .controls{position:absolute;left:6%;bottom:20px;color:#e9e9e9;font-size:14px;display:flex;gap:12px;align-items:center}
+    .btn{background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,0.04)}
+    .btn:active{transform:scale(.98)}
+
+    /* Responsive */
+    @media (max-width:700px){.scene{height:560px}.title{font-size:22px}.moon{width:110px;height:110px}}
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="title">Tết Trung Thu — Vui Đèn Lồng</div>
+    <div class="subtitle">Click vào đèn lồng để thắp sáng; bấm "Rải cánh hoa" để xem.</div>
+
+    <!-- stars (created by script for randomness) -->
+    <div class="moon" aria-hidden></div>
+
+    <div class="lanterns" id="lanterns">
+      <div class="lantern" tabindex="0" title="Đèn lồng 1">
+        <div class="rope"></div>
+        <div class="string"></div>
+        <div class="rim"></div>
+        <div class="glow"></div>
+      </div>
+      <div class="lantern" tabindex="0" title="Đèn lồng 2">
+        <div class="rope"></div>
+        <div class="string"></div>
+        <div class="rim"></div>
+        <div class="glow"></div>
+      </div>
+      <div class="lantern" tabindex="0" title="Đèn lồng 3">
+        <div class="rope"></div>
+        <div class="string"></div>
+        <div class="rim"></div>
+        <div class="glow"></div>
+      </div>
+    </div>
+
+    <div class="mooncakes" id="mooncakes">
+      <div class="mooncake" title="Bấm để chúc">Chúc Mừng</div>
+      <div class="mooncake" title="Bấm để chúc">Trung Thu</div>
+    </div>
+
+    <div class="ground"></div>
+
+    <div class="controls">
+      <div class="btn" id="toggleAll">Thắp/Tắt tất cả</div>
+      <div class="btn" id="petalBtn">Rải cánh hoa</div>
+      <div class="btn" id="downloadBtn">Tải về HTML</div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- utility: random stars ----------
+    const scene = document.getElementById('scene');
+    for(let i=0;i<28;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      const left=Math.random()*100; const top=Math.random()*48; const size=1+Math.random()*3;
+      s.style.left=left+'%'; s.style.top=top+'%'; s.style.width=size+'px'; s.style.height=size+'px';
+      s.style.opacity=0.2+Math.random()*0.9; s.style.animationDuration=(2+Math.random()*5)+'s';
+      scene.appendChild(s);
+    }
+
+    // ---------- lantern interactivity ----------
+    const lanterns = Array.from(document.querySelectorAll('.lantern'));
+    lanterns.forEach(l => {
+      l.addEventListener('click', ()=> l.classList.toggle('on'));
+      l.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') l.classList.toggle('on') });
+    });
+
+    document.getElementById('toggleAll').addEventListener('click', ()=>{
+      const anyOn = lanterns.some(x=>x.classList.contains('on'));
+      lanterns.forEach(x=> x.classList.toggle('on', !anyOn));
+    });
+
+    // ---------- mooncakes: small popup greeting ----------
+    document.querySelectorAll('.mooncake').forEach(m=> m.addEventListener('click', ()=>{
+      const msg = prompt('Gửi lời chúc (vd: Chúc bạn Trung Thu vui vẻ!)','Chúc bạn Trung Thu vui vẻ!');
+      if(msg) alert('Gửi lời chúc: "'+msg+'" — Gửi thành công!');
+    }));
+
+    // ---------- petals (generate and animate) ----------
+    let petalTimer = null;
+    document.getElementById('petalBtn').addEventListener('click', ()=>{
+      if(petalTimer){ // stop
+        clearInterval(petalTimer); petalTimer=null; return;
+      }
+      let count=0;m
+      petalTimer = setInterval(()=>{
+        if(count++>40){ clearInterval(petalTimer); petalTimer=null; return; }
+        const p=document.createElement('div'); p.className='petal';
+        const size = 8+Math.random()*18; p.style.width=size+'px'; p.style.height=(size*1.6)+'px';
+        p.style.left = (20+Math.random()*60)+'%'; p.style.top = (-40-Math.random()*60)+'px';
+        p.style.opacity = 0.7+Math.random()*0.3; p.style.animationDuration = (4+Math.random()*5)+'s';
+        scene.appendChild(p);
+        // remove later
+        setTimeout(()=> p.remove(), 9000);
+      }, 120);
+    });
+
+    // ---------- Download single-file HTML ----------
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='trung-thu.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Accessibility hint: focus first lantern
+    lanterns[0]?.focus();
+  </script>
+
+</body>
+</html>
